@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+
+  <!--
+    Copy this file next to your .csproj on Linux.
+
+    Outside Windows, MSBuild prefers the .NET Framework reference assemblies over
+    the game's Mono/Unity assemblies. Types such as Queue<T>, Math.Clamp, and some
+    Unity types then resolve inconsistently or fail with "type is defined in an
+    assembly that is not referenced".
+
+    Prepending the game's Managed folder to TargetFrameworkDirectory makes the
+    game's assemblies win. Requires BeatSaberDir to point at an install or a
+    collected Refs/ tree that contains Beat Saber_Data/Managed.
+  -->
+  <Target Name="UseGameFrameworkAssemblies"
+          BeforeTargets="ResolveAssemblyReferences"
+          Condition="'$(OS)' != 'Windows_NT' and '$(BeatSaberDir)' != ''">
+    <PropertyGroup>
+      <TargetFrameworkDirectory>$(BeatSaberDir)/Beat Saber_Data/Managed;$(TargetFrameworkDirectory)</TargetFrameworkDirectory>
+    </PropertyGroup>
+  </Target>
+
+</Project>

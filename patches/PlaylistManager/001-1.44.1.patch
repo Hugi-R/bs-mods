@@ -1,0 +1,347 @@
+diff --git a/PlaylistManager/Managers/PlaylistUIManager.cs b/PlaylistManager/Managers/PlaylistUIManager.cs
+index d95d902..358ffc1 100644
+--- a/PlaylistManager/Managers/PlaylistUIManager.cs
++++ b/PlaylistManager/Managers/PlaylistUIManager.cs
+@@ -6,10 +6,11 @@ using PlaylistManager.Configuration;
+ using PlaylistManager.Utilities;
+ using PlaylistManager.HarmonyPatches;
+ using System.Linq;
+-using System.Threading;
+ using PlaylistManager.Downloaders;
+ using PlaylistManager.UI;
+ 
++using UserPlatform = OculusStudios.Platform.Core.IPlatform;
++
+ namespace PlaylistManager.Managers
+ {
+     internal class PlaylistUIManager : IInitializable, IDisposable, ILevelCollectionsTableUpdater
+@@ -26,13 +27,13 @@ namespace PlaylistManager.Managers
+ 
+         private readonly List<ILevelCategoryUpdater> levelCategoryUpdaters;
+         private readonly IPMRefreshable refreshable;
+-        private readonly IPlatformUserModel platformUserModel;
++        private readonly UserPlatform platformUserModel;
+ 
+         public event Action<IReadOnlyList<BeatmapLevelPack>, int> LevelCollectionTableViewUpdatedEvent;
+ 
+         internal PlaylistUIManager(AnnotatedBeatmapLevelCollectionsViewController annotatedBeatmapLevelCollectionsViewController, LevelCollectionNavigationController levelCollectionNavigationController,
+             SelectLevelCategoryViewController selectLevelCategoryViewController, SettingsViewController settingsViewController, PlaylistSequentialDownloader playlistDownloader,
+-            List<ILevelCategoryUpdater> levelCategoryUpdaters, IPMRefreshable refreshable, IPlatformUserModel platformUserModel)
++            List<ILevelCategoryUpdater> levelCategoryUpdaters, IPMRefreshable refreshable, UserPlatform platformUserModel)
+         {
+             this.annotatedBeatmapLevelCollectionsViewController = annotatedBeatmapLevelCollectionsViewController;
+             this.levelCollectionNavigationController = levelCollectionNavigationController;
+@@ -145,18 +146,18 @@ namespace PlaylistManager.Managers
+             refreshable.Refresh();
+         }
+ 
+-        private async void AssignAuthor()
++        private void AssignAuthor()
+         {
+             if (PluginConfig.Instance.AutomaticAuthorName)
+             {
+-                var user = await platformUserModel.GetUserInfo(CancellationToken.None);
+-                if (PluginConfig.Instance.AuthorName == null && user == null)
++                var userName = platformUserModel?.user?.displayName;
++                if (PluginConfig.Instance.AuthorName == null && userName == null)
+                 {
+                     PluginConfig.Instance.AuthorName = nameof(PlaylistManager);
+                 }
+                 else
+                 {
+-                    PluginConfig.Instance.AuthorName = user?.userName ?? PluginConfig.Instance.AuthorName;
++                    PluginConfig.Instance.AuthorName = userName ?? PluginConfig.Instance.AuthorName;
+                 }
+             }
+             else
+diff --git a/PlaylistManager/PlaylistManager.csproj b/PlaylistManager/PlaylistManager.csproj
+index 789963f..c9fa27c 100644
+--- a/PlaylistManager/PlaylistManager.csproj
++++ b/PlaylistManager/PlaylistManager.csproj
+@@ -20,11 +20,11 @@
+     </PropertyGroup>
+ 
+     <PropertyGroup Condition="$(DefineConstants.Contains('CIBuild')) OR '$(NCrunch)' == '1'">
+-        <DisableCopyToPlugins>True</DisableCopyToPlugins>
++        <DisableCopyToGame>True</DisableCopyToGame>
+     </PropertyGroup>
+ 
+     <PropertyGroup Condition="'$(NCrunch)' == '1'">
+-        <DisableCopyToPlugins>True</DisableCopyToPlugins>
++        <DisableCopyToGame>True</DisableCopyToGame>
+         <DisableZipRelease>True</DisableZipRelease>
+     </PropertyGroup>
+ 
+@@ -99,8 +99,8 @@
+           <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\mscorlib.dll</HintPath>
+           <Private>false</Private>
+       </Reference>
+-      <Reference Include="PlatformUserModel">
+-          <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\PlatformUserModel.dll</HintPath>
++      <Reference Include="OculusStudios.Platform.Core">
++          <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\OculusStudios.Platform.Core.dll</HintPath>
+           <Private>false</Private>
+       </Reference>
+       <Reference Include="SegmentedControl">
+@@ -134,6 +134,10 @@
+           <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+           <Private>False</Private>
+       </Reference>
++      <Reference Include="UnityEngine.ImageConversionModule">
++          <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.ImageConversionModule.dll</HintPath>
++          <Private>False</Private>
++      </Reference>
+       <Reference Include="UnityEngine.UI">
+           <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.UI.dll</HintPath>
+           <Private>False</Private>
+diff --git a/PlaylistManager/Types/Contributor.cs b/PlaylistManager/Types/Contributor.cs
+index 3852d2a..e0559b4 100644
+--- a/PlaylistManager/Types/Contributor.cs
++++ b/PlaylistManager/Types/Contributor.cs
+@@ -2,6 +2,7 @@
+ using System.ComponentModel;
+ using BeatSaberMarkupLanguage.Attributes;
+ using HMUI;
++using PlaylistManager.Utilities;
+ 
+ namespace PlaylistManager.Types
+ {
+@@ -57,7 +58,7 @@ namespace PlaylistManager.Types
+         {
+             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(name)));
+             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(role)));
+-            iconImage.sprite = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly(iconPath);
++            iconImage.sprite = SpriteUtils.FindSpriteInAssembly(iconPath);
+             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(YoutubeActive)));
+             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(TwitchActive)));
+             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(GithubActive)));
+diff --git a/PlaylistManager/Types/CoverImage.cs b/PlaylistManager/Types/CoverImage.cs
+index ae6e844..2f0924d 100644
+--- a/PlaylistManager/Types/CoverImage.cs
++++ b/PlaylistManager/Types/CoverImage.cs
+@@ -3,6 +3,7 @@ using System.Collections.Generic;
+ using System.IO;
+ using BeatSaberPlaylistsLib;
+ using BeatSaberPlaylistsLib.Types;
++using PlaylistManager.Utilities;
+ using UnityEngine;
+ 
+ /*
+@@ -63,7 +64,7 @@ namespace PlaylistManager.Types
+                     {
+                         var imageBytes = new byte[imageStream.Length];
+                         imageStream.Read(imageBytes, 0, (int)imageStream.Length);
+-                        coverImage._sprite = BeatSaberMarkupLanguage.Utilities.LoadSpriteRaw(imageBytes);
++                        coverImage._sprite = SpriteUtils.LoadSpriteRaw(imageBytes);
+                         if (coverImage._sprite != null)
+                         {
+                             coverImage.SpriteWasLoaded = true;
+diff --git a/PlaylistManager/UI/ViewControllers/AddPlaylistModalController.cs b/PlaylistManager/UI/ViewControllers/AddPlaylistModalController.cs
+index c396184..6cfdd19 100644
+--- a/PlaylistManager/UI/ViewControllers/AddPlaylistModalController.cs
++++ b/PlaylistManager/UI/ViewControllers/AddPlaylistModalController.cs
+@@ -64,7 +64,7 @@ namespace PlaylistManager.UI
+             this.popupModalsController = popupModalsController;
+             this.pluginMetadata = pluginMetadata.Value;
+             this.bsmlParser = bsmlParser;
+-            folderIcon = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly("PlaylistManager.Icons.FolderIcon.png");
++            folderIcon = SpriteUtils.FindSpriteInAssembly("PlaylistManager.Icons.FolderIcon.png");
+             parsed = false;
+         }
+ 
+diff --git a/PlaylistManager/UI/ViewControllers/FoldersViewController.cs b/PlaylistManager/UI/ViewControllers/FoldersViewController.cs
+index cb5be62..bc95966 100644
+--- a/PlaylistManager/UI/ViewControllers/FoldersViewController.cs
++++ b/PlaylistManager/UI/ViewControllers/FoldersViewController.cs
+@@ -87,11 +87,11 @@ namespace PlaylistManager.UI
+             this.pluginMetadata = pluginMetadata.Value;
+             this.bsmlParser = bsmlParser;
+ 
+-            levelPacksSprite = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly("PlaylistManager.Icons.LevelPacks.png");
+-            customPacksSprite = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly("PlaylistManager.Icons.CustomPacks.png");
+-            playlistsSprite = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly("PlaylistManager.Icons.Playlists.png");
+-            foldersSprite = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly("PlaylistManager.Icons.Folders.png");
+-            folderIcon = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly("PlaylistManager.Icons.FolderIcon.png");
++            levelPacksSprite = SpriteUtils.FindSpriteInAssembly("PlaylistManager.Icons.LevelPacks.png");
++            customPacksSprite = SpriteUtils.FindSpriteInAssembly("PlaylistManager.Icons.CustomPacks.png");
++            playlistsSprite = SpriteUtils.FindSpriteInAssembly("PlaylistManager.Icons.Playlists.png");
++            foldersSprite = SpriteUtils.FindSpriteInAssembly("PlaylistManager.Icons.Folders.png");
++            folderIcon = SpriteUtils.FindSpriteInAssembly("PlaylistManager.Icons.FolderIcon.png");
+ 
+             tableCells = new List<CustomListTableData.CustomCellInfo>();
+             folderMode = FolderMode.None;
+diff --git a/PlaylistManager/UI/ViewControllers/ImageSelectionModalController.cs b/PlaylistManager/UI/ViewControllers/ImageSelectionModalController.cs
+index 5977e2e..d0f648d 100644
+--- a/PlaylistManager/UI/ViewControllers/ImageSelectionModalController.cs
++++ b/PlaylistManager/UI/ViewControllers/ImageSelectionModalController.cs
+@@ -65,7 +65,7 @@ namespace PlaylistManager.UI
+             }
+ 
+             coverImages = new Dictionary<string, CoverImage>();
+-            playlistManagerIcon = BeatSaberMarkupLanguage.Utilities.FindSpriteInAssembly("PlaylistManager.Icons.DefaultIcon.png");
++            playlistManagerIcon = SpriteUtils.FindSpriteInAssembly("PlaylistManager.Icons.DefaultIcon.png");
+             parsed = false;
+         }
+ 
+diff --git a/PlaylistManager/UI/ViewControllers/PlaylistDetailViewButtonsController.cs b/PlaylistManager/UI/ViewControllers/PlaylistDetailViewButtonsController.cs
+index e9c9c60..f560c96 100644
+--- a/PlaylistManager/UI/ViewControllers/PlaylistDetailViewButtonsController.cs
++++ b/PlaylistManager/UI/ViewControllers/PlaylistDetailViewButtonsController.cs
+@@ -122,7 +122,7 @@ namespace PlaylistManager.UI
+ 
+             var levelPaths = selectedPlaylist.BeatmapLevels
+                 .Where(l => !l.hasPrecalculatedData)
+-                .Select(l => SongCore.Collections.GetLoadedSaveData(l.levelID)?.customLevelFolderInfo.folderPath)
++                .Select(l => Loader.CustomLevelLoader._loadedBeatmapSaveData.TryGetValue(l.levelID, out var loadedSaveData) ? loadedSaveData.customLevelFolderInfo.folderPath : null)
+                 .Where(p => p != null)
+                 .ToList();
+             await loader.DeleteSongsAsync(levelPaths);
+diff --git a/PlaylistManager/Utilities/PlaylistLibUtils.cs b/PlaylistManager/Utilities/PlaylistLibUtils.cs
+index 1dcffc4..79f3559 100644
+--- a/PlaylistManager/Utilities/PlaylistLibUtils.cs
++++ b/PlaylistManager/Utilities/PlaylistLibUtils.cs
+@@ -128,7 +128,7 @@ namespace PlaylistManager.Utilities
+             if (coverStream != null)
+             {
+                 Sprite? sprite = null;
+-                await IPA.Utilities.Async.UnityMainThreadTaskScheduler.Factory.StartNew(() => sprite = BeatSaberMarkupLanguage.Utilities.LoadSpriteRaw(coverStream.ToArray()));
++                await IPA.Utilities.Async.UnityMainThreadTaskScheduler.Factory.StartNew(() => sprite = SpriteUtils.LoadSpriteRaw(coverStream.ToArray()));
+                 return sprite ? sprite : BeatSaberPlaylistsLib.Utilities.DefaultSprite;
+             }
+             return BeatSaberPlaylistsLib.Utilities.DefaultSprite;
+diff --git a/PlaylistManager/manifest.json b/PlaylistManager/manifest.json
+index f587430..915eb26 100644
+--- a/PlaylistManager/manifest.json
++++ b/PlaylistManager/manifest.json
+@@ -3,18 +3,18 @@
+     "id": "PlaylistManager",
+     "name": "PlaylistManager",
+     "author": "PixelBoom",
+-    "version": "1.7.3",
++    "version": "1.8.0",
+     "description": [
+         "#![PlaylistManager.Description.md]",
+         "Load, Create, Edit, Organize Playlists and Download their Songs in Beat Saber."
+     ],
+-    "gameVersion": "1.37.4",
++    "gameVersion": "1.44.1",
+     "icon": "PlaylistManager.Icons.Logo.png",
+     "dependsOn": {
+         "BSIPA": "^4.3.0",
+-        "SongCore": "^3.14.8",
+-        "BeatSaberMarkupLanguage": "^1.12.0",
+-        "SiraUtil": "^3.0.0",
++        "SongCore": "^3.16.0",
++        "BeatSaberMarkupLanguage": "^1.14.0",
++        "SiraUtil": "^3.4.0",
+         "BeatSaberPlaylistsLib": "^1.7.0",
+         "BeatSaverSharp": "^3.4.5",
+         "System.IO.Compression": "^4.6.57",
+diff --git a/README.md b/README.md
+index 2aa7b75..f009b98 100644
+--- a/README.md
++++ b/README.md
+@@ -24,6 +24,8 @@ Load, Create, Edit, Organize Playlists and Download their Songs in Beat Saber.
+ Download the latest version of the mod (v1.6.4) [here](https://github.com/rithik-b/PlaylistManager/releases/tag/1.6.4 "here").
+ To install, move the dll to your Plugins folder.
+ 
++This build targets **Beat Saber 1.44.1** and requires **SiraUtil 3.4.0 or newer**.
++
+ **SongCore**, **BeatSaverSharp**, **BeatSaberMarkupLanguage (BSML)**, **SiraUtil** and **BeatSaberPlaylistsLib** are required for this mod, so please download the latest version from ModAssistant.
+ 
+ ## Usage instructions
+diff --git a/PlaylistManager/Directory.Build.targets b/PlaylistManager/Directory.Build.targets
+new file mode 100644
+index 0000000..5219513
+--- /dev/null
++++ b/PlaylistManager/Directory.Build.targets
+@@ -0,0 +1,18 @@
++﻿<?xml version="1.0" encoding="utf-8"?>
++<Project>
++
++  <!--
++    Outside Windows, the .NET Framework reference assemblies take priority over
++    the game's Mono assemblies. That makes types such as Queue<T> and Math.Clamp
++    resolve inconsistently (or not at all) when building a Beat Saber mod.
++    Prefer the game's managed assemblies in that case.
++  -->
++  <Target Name="PlaylistManager_UseGameFrameworkAssemblies"
++          BeforeTargets="ResolveAssemblyReferences"
++          Condition="'$(OS)' != 'Windows_NT' and '$(BeatSaberDir)' != ''">
++    <PropertyGroup>
++      <TargetFrameworkDirectory>$(BeatSaberDir)/Beat Saber_Data/Managed;$(TargetFrameworkDirectory)</TargetFrameworkDirectory>
++    </PropertyGroup>
++  </Target>
++
++</Project>
+diff --git a/PlaylistManager/Utilities/SpriteUtils.cs b/PlaylistManager/Utilities/SpriteUtils.cs
+new file mode 100644
+index 0000000..b51b32d
+--- /dev/null
++++ b/PlaylistManager/Utilities/SpriteUtils.cs
+@@ -0,0 +1,65 @@
++using System;
++using System.Linq;
++using System.Reflection;
++using UnityEngine;
++
++namespace PlaylistManager.Utilities
++{
++    /// <summary>
++    /// Synchronous sprite loading helpers. BSML 1.14 removed the synchronous
++    /// Utilities.FindSpriteInAssembly/LoadSpriteRaw methods, so keep local copies
++    /// for the UI code that needs sprites immediately during initialization.
++    /// </summary>
++    internal static class SpriteUtils
++    {
++        public static Sprite FindSpriteInAssembly(string path)
++        {
++            try
++            {
++                AssemblyFromPath(path, out var assembly, out var resourcePath);
++                if (assembly.GetManifestResourceNames().Contains(resourcePath))
++                {
++                    return LoadSpriteRaw(BeatSaberMarkupLanguage.Utilities.GetResource(assembly, resourcePath));
++                }
++            }
++            catch (Exception ex)
++            {
++                Plugin.Log?.Error("Unable to find sprite in assembly! (You must prefix path with 'assembly name:' if the assembly and root namespace don't have the same name) Exception: " + ex);
++            }
++            return null;
++        }
++
++        public static Sprite LoadSpriteRaw(byte[] image, float pixelsPerUnit = 100f)
++        {
++            if (image == null || image.Length == 0)
++            {
++                return null;
++            }
++
++            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false, false);
++            if (ImageConversion.LoadImage(texture, image))
++            {
++                return BeatSaberMarkupLanguage.Utilities.LoadSpriteFromTexture(texture, pixelsPerUnit);
++            }
++            return null;
++        }
++
++        private static void AssemblyFromPath(string inputPath, out Assembly assembly, out string path)
++        {
++            var parts = inputPath.Split(':');
++            switch (parts.Length)
++            {
++                case 1:
++                    path = parts[0];
++                    assembly = Assembly.Load(path.Substring(0, path.IndexOf('.')));
++                    break;
++                case 2:
++                    path = parts[1];
++                    assembly = Assembly.Load(parts[0]);
++                    break;
++                default:
++                    throw new ArgumentException("Could not process resource path " + inputPath, nameof(inputPath));
++            }
++        }
++    }
++}

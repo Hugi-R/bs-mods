@@ -1,0 +1,9 @@
+[submodule "mods/MappingExtensions"]
+	path = mods/MappingExtensions
+	url = https://github.com/Kylemc1413/MappingExtensions.git
+[submodule "mods/PlaylistManager"]
+	path = mods/PlaylistManager
+	url = https://github.com/rithik-b/PlaylistManager.git
+[submodule "mods/BeatSaverVoting"]
+	path = mods/BeatSaverVoting
+	url = https://github.com/Top-Cat/BeatSaverVoting.git

@@ -1,0 +1,79 @@
+diff --git a/BeatSaverVoting/BeatSaverVoting.csproj b/BeatSaverVoting/BeatSaverVoting.csproj
+index a328730..848a735 100644
+--- a/BeatSaverVoting/BeatSaverVoting.csproj
++++ b/BeatSaverVoting/BeatSaverVoting.csproj
+@@ -179,9 +179,10 @@
+   </ItemGroup>
+   <ItemGroup>
+     <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.1" PrivateAssets="all" />
++    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472" Version="1.0.3" PrivateAssets="all" />
+   </ItemGroup>
+   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+   <PropertyGroup>
+-    <PostBuildEvent>copy /Y "$(TargetDir)$(TargetFileName)" "$(BeatSaberDir)\Plugins"</PostBuildEvent>
++    <PostBuildEvent Condition="'$(OS)' == 'Windows_NT'">copy /Y "$(TargetDir)$(TargetFileName)" "$(BeatSaberDir)\Plugins"</PostBuildEvent>
+   </PropertyGroup>
+ </Project>
+\ No newline at end of file
+diff --git a/BeatSaverVoting/Directory.Build.targets b/BeatSaverVoting/Directory.Build.targets
+new file mode 100644
+index 0000000..042cba2
+--- /dev/null
++++ b/BeatSaverVoting/Directory.Build.targets
+@@ -0,0 +1,24 @@
++<?xml version="1.0" encoding="utf-8"?>
++<Project>
++
++  <!--
++    Copy this file next to your .csproj on Linux.
++
++    Outside Windows, MSBuild prefers the .NET Framework reference assemblies over
++    the game's Mono/Unity assemblies. Types such as Queue<T>, Math.Clamp, and some
++    Unity types then resolve inconsistently or fail with "type is defined in an
++    assembly that is not referenced".
++
++    Prepending the game's Managed folder to TargetFrameworkDirectory makes the
++    game's assemblies win. Requires BeatSaberDir to point at an install or a
++    collected Refs/ tree that contains Beat Saber_Data/Managed.
++  -->
++  <Target Name="UseGameFrameworkAssemblies"
++          BeforeTargets="ResolveAssemblyReferences"
++          Condition="'$(OS)' != 'Windows_NT' and '$(BeatSaberDir)' != ''">
++    <PropertyGroup>
++      <TargetFrameworkDirectory>$(BeatSaberDir)/Beat Saber_Data/Managed;$(TargetFrameworkDirectory)</TargetFrameworkDirectory>
++    </PropertyGroup>
++  </Target>
++
++</Project>
+diff --git a/BeatSaverVoting/Properties/AssemblyInfo.cs b/BeatSaverVoting/Properties/AssemblyInfo.cs
+index 1fc2b26..bea820e 100644
+--- a/BeatSaverVoting/Properties/AssemblyInfo.cs
++++ b/BeatSaverVoting/Properties/AssemblyInfo.cs
+@@ -31,5 +31,5 @@ using System.Runtime.InteropServices;
+ // You can specify all the values or you can default the Build and Revision Numbers
+ // by using the '*' as shown below:
+ // [assembly: AssemblyVersion("1.0.*")]
+-[assembly: AssemblyVersion("2.4.7.0")]
+-[assembly: AssemblyFileVersion("2.4.7.0")]
++[assembly: AssemblyVersion("2.4.8.0")]
++[assembly: AssemblyFileVersion("2.4.8.0")]
+diff --git a/BeatSaverVoting/manifest.json b/BeatSaverVoting/manifest.json
+index af884a7..7476fc7 100644
+--- a/BeatSaverVoting/manifest.json
++++ b/BeatSaverVoting/manifest.json
+@@ -2,7 +2,7 @@
+   "$schema": "https://raw.githubusercontent.com/nike4613/ModSaber-MetadataFileSchema/master/Schema.json",
+   "author": "Top_Cat",
+   "description": "A plugin for up/downvoting songs on BeatSaver",
+-  "gameVersion": "1.41.1",
++  "gameVersion": "1.44.1",
+   "id": "BeatSaverVoting",
+   "name": "BeatSaverVoting",
+   "dependsOn": {
+@@ -11,5 +11,5 @@
+     "BS Utils": "^1.11.0",
+     "SongCore": "^3.13.0"
+   },
+-  "version": "2.4.7"
++  "version": "2.4.8"
+ }

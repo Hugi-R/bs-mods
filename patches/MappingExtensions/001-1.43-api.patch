@@ -1,0 +1,104 @@
+diff --git a/MappingExtensions/HarmonyPatches/360DegreeNoteRotationPatches.cs b/MappingExtensions/HarmonyPatches/360DegreeNoteRotationPatches.cs
+index 02e89ce..c254f6f 100644
+--- a/MappingExtensions/HarmonyPatches/360DegreeNoteRotationPatches.cs
++++ b/MappingExtensions/HarmonyPatches/360DegreeNoteRotationPatches.cs
+@@ -78,7 +78,7 @@ namespace MappingExtensions.HarmonyPatches
+                 .MatchEndForward(
+                     new CodeMatch(OpCodes.Bne_Un),
+                     new CodeMatch(OpCodes.Ldarg_0))
+-                .ThrowIfInvalid()
++                .ThrowIfInvalid("placeholder string: required by Harmony")
+                 .CreateLabel(out var destination)
+                 .MatchStartBackwards(new CodeMatch(OpCodes.Bne_Un))
+                 .InsertAndAdvance(
+diff --git a/MappingExtensions/HarmonyPatches/AdditionalWallAdjustementsPatches.cs b/MappingExtensions/HarmonyPatches/AdditionalWallAdjustementsPatches.cs
+index 057d0e6..29e3b71 100644
+--- a/MappingExtensions/HarmonyPatches/AdditionalWallAdjustementsPatches.cs
++++ b/MappingExtensions/HarmonyPatches/AdditionalWallAdjustementsPatches.cs
+@@ -85,7 +85,7 @@ namespace MappingExtensions.HarmonyPatches
+                     new CodeMatch(i => i.opcode == OpCodes.Callvirt && ((MethodBase)i.operand).Name == $"get_{nameof(ObstacleController.width)}"),
+                     new CodeMatch(OpCodes.Conv_R4),
+                     new CodeMatch())
+-                .ThrowIfInvalid()
++                .ThrowIfInvalid("placeholder string: required by Harmony")
+                 .Insert(Transpilers.EmitDelegate<Func<float, float>>(obstacleWidth =>
+                 {
+                     if (!Plugin.active || obstacleWidth is < 1000 and > -1000)
+@@ -129,8 +129,8 @@ namespace MappingExtensions.HarmonyPatches
+                     obstacleHeight = height;
+                     break;
+             }
+-
+-            obstacleHeight *= StaticBeatmapObjectSpawnMovementData.layerHeight;
++            //this value isnt provided by the game anymore, plus it was a static value anyway, and from my brief testing, positioning seems to be fine
++            obstacleHeight *= 0.6f;
+ 
+             obstacleSpawnData = new ObstacleSpawnData(obstacleSpawnData.moveOffset, obstacleSpawnData.obstacleWidth, obstacleHeight);
+         }
+diff --git a/MappingExtensions/HarmonyPatches/ExtraLanesAndLayersPatches.cs b/MappingExtensions/HarmonyPatches/ExtraLanesAndLayersPatches.cs
+index 34deb39..d787fbe 100644
+--- a/MappingExtensions/HarmonyPatches/ExtraLanesAndLayersPatches.cs
++++ b/MappingExtensions/HarmonyPatches/ExtraLanesAndLayersPatches.cs
+@@ -54,7 +54,7 @@ namespace MappingExtensions.HarmonyPatches
+                     new CodeMatch(OpCodes.Ldloc_S),
+                     new CodeMatch(OpCodes.Callvirt),
+                     new CodeMatch(OpCodes.Ldelem_Ref))
+-                .ThrowIfInvalid()
++                .ThrowIfInvalid("placeholder string: required by Harmony")
+                 .Insert(
+                     new CodeInstruction(OpCodes.Ldc_I4_0),
+                     new CodeInstruction(OpCodes.Ldc_I4_3),
+@@ -154,7 +154,7 @@ namespace MappingExtensions.HarmonyPatches
+                     new CodeMatch(OpCodes.Ldelem),
+                     new CodeMatch(OpCodes.Ldc_R4),
+                     new CodeMatch(OpCodes.Call))
+-                .ThrowIfInvalid()
++                .ThrowIfInvalid("placeholder string: required by Harmony")
+                 .Insert(new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Math), nameof(Math.Abs), new[] { typeof(int) })))
+                 .InstructionEnumeration();
+         }
+diff --git a/MappingExtensions/HarmonyPatches/PrecisePlacementPatches.cs b/MappingExtensions/HarmonyPatches/PrecisePlacementPatches.cs
+index 272870a..b55fefa 100644
+--- a/MappingExtensions/HarmonyPatches/PrecisePlacementPatches.cs
++++ b/MappingExtensions/HarmonyPatches/PrecisePlacementPatches.cs
+@@ -85,16 +85,16 @@ namespace MappingExtensions.HarmonyPatches
+             {
+                 return;
+             }
+-
+-            const float delta = StaticBeatmapObjectSpawnMovementData.kTopLinesYPos - StaticBeatmapObjectSpawnMovementData.kUpperLinesYPos;
++            //these values arent provided by the game anymore, plus they were static values anyway, and from my brief testing, positioning seems to be fine
++            const float delta = 1.45f - 0.85f;
+             var layer = (int)lineLayer;
+             if (layer is >= 1000 or <= -1000)
+             {
+-                __result = StaticBeatmapObjectSpawnMovementData.kUpperLinesYPos - delta - delta + layer * delta / 1000;
++                __result = 0.85f - delta - delta + layer * delta / 1000;
+             }
+             else if (layer is > 2 or < 0)
+             {
+-                __result = StaticBeatmapObjectSpawnMovementData.kUpperLinesYPos - delta + layer * delta;
++                __result = 0.85f - delta + layer * delta;
+             }
+         }
+     }
+diff --git a/MappingExtensions/manifest.json b/MappingExtensions/manifest.json
+index dc66657..f84f457 100644
+--- a/MappingExtensions/manifest.json
++++ b/MappingExtensions/manifest.json
+@@ -5,11 +5,11 @@
+   "gameVersion": "1.40.0",
+   "id": "MappingExtensions",
+   "name": "MappingExtensions",
+-  "version": "1.7.6",
++  "version": "1.7.7",
+   "dependsOn": {
+-    "BSIPA": "^4.3.0",
+-    "SongCore": "^3.15.1",
+-    "BS Utils": "^1.12.3"
++    "BSIPA": "^4.3.7",
++    "SongCore": "^3.16.0",
++    "BS Utils": "^1.14.3"
+   },
+   "links": {
+     "project-source": "https://github.com/Kylemc1413/MappingExtensions",
