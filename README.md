@@ -62,8 +62,8 @@ podman build \
   --build-arg USER_GID="$(id -g)" \
   -t bs-mods .
 
-podman run --rm \
-  -v "$PWD":/workspace/bs-mods \
+podman run --rm --userns=keep-id --security-opt label=disable \
+  -v "$PWD":/workspace/bs-mods:z \
   -w /workspace/bs-mods \
   bs-mods ./scripts/build.sh all
 ```
