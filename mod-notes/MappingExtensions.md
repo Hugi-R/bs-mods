@@ -1,6 +1,6 @@
 # MappingExtensions — mod notes
 
-Shared rules live in the root `AGENTS.md` (from `bs-moddev`). This file is
+Shared rules live in the root `AGENTS.md`. This file is
 kept here, not inside the submodule, so it does not become patch noise.
 
 - Upstream: `https://github.com/Kylemc1413/MappingExtensions`, pinned at

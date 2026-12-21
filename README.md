@@ -1,8 +1,7 @@
 # bs-mods
 
 Central home for the Beat Saber mods maintained here, plus the shared
-development notes and tools that used to live in the separate `bs-moddev`
-repository (now merged into this one).
+development notes and tools.
 
 Mods are **git submodules pinned at upstream commits**, with local
 1.44.1 work kept as patch files in `patches/` and applied by script.
@@ -77,7 +76,7 @@ Podman/SELinux notes. Deploy with `./scripts/deploy.sh <dll> <user@host>
 ```text
 bs-mods/
 ├── README.md, AGENTS.md, mod-list.md
-├── Dockerfile, docs/, checklists/, templates/   # from bs-moddev
+├── Dockerfile, docs/, checklists/, templates/
 ├── scripts/           # collect-refs, deploy, apply/refresh-patches, build
 ├── mods/              # git submodules (pinned, see table above)
 ├── patches/           # superproject-owned patches applied on top of pins

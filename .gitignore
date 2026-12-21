@@ -1,7 +1,7 @@
 # Reference tree collected from a game install (never commit DLLs).
 Refs/
 
-# Secrets / machine-specific (see ../bs-moddev/AGENTS.md rule 7).
+# Secrets / machine-specific (see AGENTS.md rule 7).
 steamframe.env
 
 # Build artefacts in the superproject itself (submodules have their own).
