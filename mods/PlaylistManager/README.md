@@ -9,8 +9,10 @@ they do not become patch noise. Shared rules live in the root `AGENTS.md`.
   provenance below).
 - Game target: **1.44.1**. `net48` / C# 9, nullable off.
   Output: `upstream/PlaylistManager/bin/Release/net48/PlaylistManager.dll`.
-- Dependencies: BSIPA ^4.3.0, SongCore ^3.16.0, BSML ^1.14.0,
-  SiraUtil ^3.4.0, BeatSaberPlaylistsLib ^1.7.0, BeatSaverSharp ^3.4.5.
+- Dependencies (bumped 2026-12-21 to the versions installed on the
+  Steam Frame 1.44.1 ARM instance): BSIPA ^4.3.7, SongCore ^3.16.0,
+  BSML ^1.14.1, SiraUtil ^3.4.0, BeatSaberPlaylistsLib ^1.7.2,
+  BeatSaverSharp ^3.4.5.
 - Gotchas (from the 1.44.1 patch):
   - BSML 1.14 removed the synchronous `Utilities.FindSpriteInAssembly` /
     `LoadSpriteRaw`. The patch keeps local copies in

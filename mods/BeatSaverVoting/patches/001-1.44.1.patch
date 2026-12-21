@@ -58,10 +58,10 @@ index 1fc2b26..bea820e 100644
 +[assembly: AssemblyVersion("2.4.8.0")]
 +[assembly: AssemblyFileVersion("2.4.8.0")]
 diff --git a/BeatSaverVoting/manifest.json b/BeatSaverVoting/manifest.json
-index af884a7..7476fc7 100644
+index af884a7..d066c91 100644
 --- a/BeatSaverVoting/manifest.json
 +++ b/BeatSaverVoting/manifest.json
-@@ -2,7 +2,7 @@
+@@ -2,14 +2,14 @@
    "$schema": "https://raw.githubusercontent.com/nike4613/ModSaber-MetadataFileSchema/master/Schema.json",
    "author": "Top_Cat",
    "description": "A plugin for up/downvoting songs on BeatSaver",
@@ -70,9 +70,14 @@ index af884a7..7476fc7 100644
    "id": "BeatSaverVoting",
    "name": "BeatSaverVoting",
    "dependsOn": {
-@@ -11,5 +11,5 @@
-     "BS Utils": "^1.11.0",
-     "SongCore": "^3.13.0"
+-    "BSIPA": "^4.2.0",
+-    "BeatSaberMarkupLanguage": "^1.12.0",
+-    "BS Utils": "^1.11.0",
+-    "SongCore": "^3.13.0"
++    "BSIPA": "^4.3.7",
++    "BeatSaberMarkupLanguage": "^1.14.1",
++    "BS Utils": "^1.14.3",
++    "SongCore": "^3.16.0"
    },
 -  "version": "2.4.7"
 +  "version": "2.4.8"

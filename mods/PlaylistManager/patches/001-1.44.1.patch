@@ -1,3 +1,27 @@
+diff --git a/PlaylistManager/Directory.Build.targets b/PlaylistManager/Directory.Build.targets
+new file mode 100644
+index 0000000..5219513
+--- /dev/null
++++ b/PlaylistManager/Directory.Build.targets
+@@ -0,0 +1,18 @@
++﻿<?xml version="1.0" encoding="utf-8"?>
++<Project>
++
++  <!--
++    Outside Windows, the .NET Framework reference assemblies take priority over
++    the game's Mono assemblies. That makes types such as Queue<T> and Math.Clamp
++    resolve inconsistently (or not at all) when building a Beat Saber mod.
++    Prefer the game's managed assemblies in that case.
++  -->
++  <Target Name="PlaylistManager_UseGameFrameworkAssemblies"
++          BeforeTargets="ResolveAssemblyReferences"
++          Condition="'$(OS)' != 'Windows_NT' and '$(BeatSaberDir)' != ''">
++    <PropertyGroup>
++      <TargetFrameworkDirectory>$(BeatSaberDir)/Beat Saber_Data/Managed;$(TargetFrameworkDirectory)</TargetFrameworkDirectory>
++    </PropertyGroup>
++  </Target>
++
++</Project>
 diff --git a/PlaylistManager/Managers/PlaylistUIManager.cs b/PlaylistManager/Managers/PlaylistUIManager.cs
 index d95d902..358ffc1 100644
 --- a/PlaylistManager/Managers/PlaylistUIManager.cs
@@ -209,71 +233,6 @@ index 1dcffc4..79f3559 100644
                  return sprite ? sprite : BeatSaberPlaylistsLib.Utilities.DefaultSprite;
              }
              return BeatSaberPlaylistsLib.Utilities.DefaultSprite;
-diff --git a/PlaylistManager/manifest.json b/PlaylistManager/manifest.json
-index f587430..915eb26 100644
---- a/PlaylistManager/manifest.json
-+++ b/PlaylistManager/manifest.json
-@@ -3,18 +3,18 @@
-     "id": "PlaylistManager",
-     "name": "PlaylistManager",
-     "author": "PixelBoom",
--    "version": "1.7.3",
-+    "version": "1.8.0",
-     "description": [
-         "#![PlaylistManager.Description.md]",
-         "Load, Create, Edit, Organize Playlists and Download their Songs in Beat Saber."
-     ],
--    "gameVersion": "1.37.4",
-+    "gameVersion": "1.44.1",
-     "icon": "PlaylistManager.Icons.Logo.png",
-     "dependsOn": {
-         "BSIPA": "^4.3.0",
--        "SongCore": "^3.14.8",
--        "BeatSaberMarkupLanguage": "^1.12.0",
--        "SiraUtil": "^3.0.0",
-+        "SongCore": "^3.16.0",
-+        "BeatSaberMarkupLanguage": "^1.14.0",
-+        "SiraUtil": "^3.4.0",
-         "BeatSaberPlaylistsLib": "^1.7.0",
-         "BeatSaverSharp": "^3.4.5",
-         "System.IO.Compression": "^4.6.57",
-diff --git a/README.md b/README.md
-index 2aa7b75..f009b98 100644
---- a/README.md
-+++ b/README.md
-@@ -24,6 +24,8 @@ Load, Create, Edit, Organize Playlists and Download their Songs in Beat Saber.
- Download the latest version of the mod (v1.6.4) [here](https://github.com/rithik-b/PlaylistManager/releases/tag/1.6.4 "here").
- To install, move the dll to your Plugins folder.
- 
-+This build targets **Beat Saber 1.44.1** and requires **SiraUtil 3.4.0 or newer**.
-+
- **SongCore**, **BeatSaverSharp**, **BeatSaberMarkupLanguage (BSML)**, **SiraUtil** and **BeatSaberPlaylistsLib** are required for this mod, so please download the latest version from ModAssistant.
- 
- ## Usage instructions
-diff --git a/PlaylistManager/Directory.Build.targets b/PlaylistManager/Directory.Build.targets
-new file mode 100644
-index 0000000..5219513
---- /dev/null
-+++ b/PlaylistManager/Directory.Build.targets
-@@ -0,0 +1,18 @@
-+﻿<?xml version="1.0" encoding="utf-8"?>
-+<Project>
-+
-+  <!--
-+    Outside Windows, the .NET Framework reference assemblies take priority over
-+    the game's Mono assemblies. That makes types such as Queue<T> and Math.Clamp
-+    resolve inconsistently (or not at all) when building a Beat Saber mod.
-+    Prefer the game's managed assemblies in that case.
-+  -->
-+  <Target Name="PlaylistManager_UseGameFrameworkAssemblies"
-+          BeforeTargets="ResolveAssemblyReferences"
-+          Condition="'$(OS)' != 'Windows_NT' and '$(BeatSaberDir)' != ''">
-+    <PropertyGroup>
-+      <TargetFrameworkDirectory>$(BeatSaberDir)/Beat Saber_Data/Managed;$(TargetFrameworkDirectory)</TargetFrameworkDirectory>
-+    </PropertyGroup>
-+  </Target>
-+
-+</Project>
 diff --git a/PlaylistManager/Utilities/SpriteUtils.cs b/PlaylistManager/Utilities/SpriteUtils.cs
 new file mode 100644
 index 0000000..b51b32d
@@ -345,3 +304,47 @@ index 0000000..b51b32d
 +        }
 +    }
 +}
+diff --git a/PlaylistManager/manifest.json b/PlaylistManager/manifest.json
+index f587430..58f32a5 100644
+--- a/PlaylistManager/manifest.json
++++ b/PlaylistManager/manifest.json
+@@ -3,19 +3,19 @@
+     "id": "PlaylistManager",
+     "name": "PlaylistManager",
+     "author": "PixelBoom",
+-    "version": "1.7.3",
++    "version": "1.8.0",
+     "description": [
+         "#![PlaylistManager.Description.md]",
+         "Load, Create, Edit, Organize Playlists and Download their Songs in Beat Saber."
+     ],
+-    "gameVersion": "1.37.4",
++    "gameVersion": "1.44.1",
+     "icon": "PlaylistManager.Icons.Logo.png",
+     "dependsOn": {
+-        "BSIPA": "^4.3.0",
+-        "SongCore": "^3.14.8",
+-        "BeatSaberMarkupLanguage": "^1.12.0",
+-        "SiraUtil": "^3.0.0",
+-        "BeatSaberPlaylistsLib": "^1.7.0",
++        "BSIPA": "^4.3.7",
++        "SongCore": "^3.16.0",
++        "BeatSaberMarkupLanguage": "^1.14.1",
++        "SiraUtil": "^3.4.0",
++        "BeatSaberPlaylistsLib": "^1.7.2",
+         "BeatSaverSharp": "^3.4.5",
+         "System.IO.Compression": "^4.6.57",
+         "System.IO.Compression.FileSystem": "^4.7.3056"
+diff --git a/README.md b/README.md
+index 2aa7b75..f009b98 100644
+--- a/README.md
++++ b/README.md
+@@ -24,6 +24,8 @@ Load, Create, Edit, Organize Playlists and Download their Songs in Beat Saber.
+ Download the latest version of the mod (v1.6.4) [here](https://github.com/rithik-b/PlaylistManager/releases/tag/1.6.4 "here").
+ To install, move the dll to your Plugins folder.
+ 
++This build targets **Beat Saber 1.44.1** and requires **SiraUtil 3.4.0 or newer**.
++
+ **SongCore**, **BeatSaverSharp**, **BeatSaberMarkupLanguage (BSML)**, **SiraUtil** and **BeatSaberPlaylistsLib** are required for this mod, so please download the latest version from ModAssistant.
+ 
+ ## Usage instructions
