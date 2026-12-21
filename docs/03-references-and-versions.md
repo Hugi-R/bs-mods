@@ -37,6 +37,27 @@ Why this matters: `/tmp` trees disappear after a reboot, network shares go stale
 can update a plugin between builds. A committed or archived `SHA256SUMS` plus the exact game
 version is enough to reproduce a build.
 
+## Rebuilding `Refs/` from downloads (after a clone)
+
+The DLLs the mod projects reference are pinned,
+with download URLs and SHA-256s, in [`../refs-manifest.json`](../refs-manifest.json).
+Some of these exist only as BeatMods uploads,
+not as GitHub releases; BeatMods versions are uploaded files, not a GitHub
+mirror. Fetch them with:
+
+```bash
+./scripts/fetch-refs.sh            # into ./Refs; verifies zip and file hashes
+```
+
+Game assemblies under `Beat Saber_Data/Managed` are not redistributable and are not in the
+manifest. If `fetch-refs.sh` warns that `Managed/Main.dll` is missing, fill it in from a
+1.44.1 install with `scripts/collect-refs.sh` (or pull a complete tree from the Steam Frame
+and re-run `fetch-refs.sh` over it). The other DLLs in a full collected `Refs/` (BeatLeader,
+Chroma, …) are not needed to build these mods. To bump a dependency, update the manifest
+entry (version, URL, zip and file hashes) and re-run `fetch-refs.sh`; do not trust a
+BeatMods “latest for 1.44.1” listing alone — it filters on the manifest's declared game
+version, not the release notes' compatibility range.
+
 ## What belongs where
 
 | Folder | Provided by | Examples |

@@ -46,6 +46,9 @@ cd bs-mods
 ./scripts/apply-patches.sh
 
 # 2. Collect a reference tree from the exact 1.44.1 install to build against.
+#    (Game assemblies are not downloadable; the mod/lib DLLs can alternatively
+#    be fetched from the pinned sources in refs-manifest.json with
+#    ./scripts/fetch-refs.sh — see docs/03-references-and-versions.md.)
 ./scripts/collect-refs.sh "/path/to/1.44.1 install" Refs
 
 # 3. Build (never copies into the game; deploy is a separate step).

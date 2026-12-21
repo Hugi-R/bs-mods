@@ -1,0 +1,163 @@
+{
+  "$schema": "bs-mods/refs-manifest/v1",
+  "gameVersion": "1.44.1",
+  "description": "Download sources for the DLLs needed to build the mods in this repo, pinned to the versions installed on the Steam Frame 1.44.1 ARM instance (pulled 2026-12-21). scripts/fetch-refs.sh downloads these zips, verifies the zip and file SHA-256s, and installs the listed files into a Refs/ tree. Game assemblies (Beat Saber_Data/Managed) are NOT redistributable and are not in this manifest: collect them from a 1.44.1 install with scripts/collect-refs.sh. Other DLLs present in a full collected Refs/ (e.g. BeatLeader, Chroma) are not needed to build these mods and are not listed.",
+  "managed": {
+    "path": "Beat Saber_Data/Managed",
+    "source": "game-install",
+    "gameVersion": "1.44.1",
+    "mainDllSha256": "4125a6b94063c8470193d9c246237ccc3392255116af4c8b2e9b243b4e210bfd",
+    "note": "Collect from a 1.44.1 install (Steam or BSManager, x86_64 or ARM; only UnityEngine.CoreModule.dll differs between architectures). Includes IPA.Loader.dll, which fetch-refs.sh also installs from the BSIPA entry below."
+  },
+  "dependencies": [
+    {
+      "id": "BSIPA",
+      "version": "4.3.7",
+      "source": {
+        "kind": "beatmods",
+        "projectId": 1,
+        "versionId": 1119,
+        "url": "https://beatmods.com/files/1/1119/BSIPA_universal_v4.3.7.zip",
+        "zipSha256": "899b8a1dda91935bd5c19a211fa48e44e32f7be9ab82b6fc796709c753b7b2bc"
+      },
+      "files": [
+        {
+          "zipPath": "IPA/Data/Managed/IPA.Loader.dll",
+          "dest": "Beat Saber_Data/Managed/IPA.Loader.dll",
+          "sha256": "c46588fee531e180fac5635e8e01f1f86f61a2435e1836e1952d1b87f015c845"
+        },
+        {
+          "zipPath": "IPA/Libs/0Harmony.dll",
+          "dest": "Libs/0Harmony.dll",
+          "sha256": "0b66cd1ddbf0b35c98382220bc7b66684d1115fa53a76bd64249d10e082aabd9"
+        },
+        {
+          "zipPath": "IPA/Libs/Hive.Versioning.dll",
+          "dest": "Libs/Hive.Versioning.dll",
+          "sha256": "dae244b3dfdf74a25d4ebacc79e1b836a4a8552400f400b9f1ed433164cb2503"
+        },
+        {
+          "zipPath": "IPA/Libs/Newtonsoft.Json.dll",
+          "dest": "Libs/Newtonsoft.Json.dll",
+          "sha256": "f0c07af0e84d4dd4da4bd7823ba4535bc0481b3bf623ed40b659b68147a6bb75"
+        }
+      ],
+      "note": "The BSIPA zip also contains the other Libs/ files (Mono.Cecil, MonoMod, etc.) used by the game/loader, but only the four above are referenced by the mod projects."
+    },
+    {
+      "id": "BeatSaberMarkupLanguage",
+      "version": "1.14.1",
+      "source": {
+        "kind": "github-release",
+        "repo": "monkeymanboy/BeatSaberMarkupLanguage",
+        "tag": "v1.14.1",
+        "asset": "BeatSaberMarkupLanguage-v1.14.1+bs.1.41.1-RELEASE.zip",
+        "url": "https://github.com/monkeymanboy/BeatSaberMarkupLanguage/releases/download/v1.14.1/BeatSaberMarkupLanguage-v1.14.1%2Bbs.1.41.1-RELEASE.zip",
+        "zipSha256": "816613459853955e2b7c02123ed42f8e5bdbd946cc774fd5fcc4e80a6a09120a"
+      },
+      "files": [
+        {
+          "zipPath": "Plugins/BSML.dll",
+          "dest": "Plugins/BSML.dll",
+          "sha256": "444f7f0ef5b1a166e08e2814da5c6fc10c2bde8e6782dccac9c93976023e58f6"
+        }
+      ]
+    },
+    {
+      "id": "SiraUtil",
+      "version": "3.4.0",
+      "source": {
+        "kind": "github-release",
+        "repo": "Auros/SiraUtil",
+        "tag": "v3.4.0",
+        "asset": "SiraUtil-v3.4.0+bs.1.42.0.zip",
+        "url": "https://github.com/Auros/SiraUtil/releases/download/v3.4.0/SiraUtil-v3.4.0%2Bbs.1.42.0.zip",
+        "zipSha256": "1556d1405d83a197c3257d9c8223702f4181de50a3a67e905c8a9222db5523ae"
+      },
+      "files": [
+        {
+          "zipPath": "Plugins/SiraUtil.dll",
+          "dest": "Plugins/SiraUtil.dll",
+          "sha256": "035c0914bc5a8b0978cca7eae340f2fe30196ca321d7284a9b2a5a69df4e9033"
+        }
+      ]
+    },
+    {
+      "id": "SongCore",
+      "version": "3.16.0",
+      "source": {
+        "kind": "beatmods",
+        "projectId": 58,
+        "versionId": 1859,
+        "url": "https://beatmods.com/files/58/1859/SongCore_universal_v3.16.0.zip",
+        "zipSha256": "f9be5d66426d795c6c8af2a4da0150a298d2d6a65fbabcab316d379088a40019"
+      },
+      "files": [
+        {
+          "zipPath": "Plugins/SongCore.dll",
+          "dest": "Plugins/SongCore.dll",
+          "sha256": "5fe9908d1f100fc7133b623804d7d86d236dea314b097ce4499ead6f0ad32eba"
+        }
+      ],
+      "note": "Not on GitHub releases: the Kylemc1413/SongCore repo stops at 3.10.4; 3.16.0 for 1.44.1 is a BeatMods upload. GitHub's experimental-beatsaber-mods/SongCore only ships 1.45.1 ports."
+    },
+    {
+      "id": "BS Utils",
+      "version": "1.14.3",
+      "source": {
+        "kind": "beatmods",
+        "projectId": 22,
+        "versionId": 1488,
+        "url": "https://beatmods.com/files/22/1488/BS%20Utils_universal_v1.14.3.zip",
+        "zipSha256": "b450fa4561da5b5ad834a3dcf6f127c2d73e5f971aa6c986514a6b185d68edfe"
+      },
+      "files": [
+        {
+          "zipPath": "Plugins/BS_Utils.dll",
+          "dest": "Plugins/BS_Utils.dll",
+          "sha256": "a81abedba10590b3cc2735df9309023223e71121e3cee8e41b31ec5beb47bb6c"
+        }
+      ],
+      "note": "Not on GitHub releases: Kylemc1413/Beat-Saber-Utils stops at 1.2.2 (2019); 1.14.3 is a BeatMods upload."
+    },
+    {
+      "id": "BeatSaberPlaylistsLib",
+      "version": "1.7.2",
+      "source": {
+        "kind": "beatmods",
+        "projectId": 176,
+        "versionId": 2852,
+        "url": "https://beatmods.com/files/176/2852/BeatSaberPlaylistsLib_universal_v1.7.2.zip",
+        "zipSha256": "dfb26cf90cb73834c405727418c0121d8546cad0403abd35a09437dab766bd32"
+      },
+      "files": [
+        {
+          "zipPath": "Libs/BeatSaberPlaylistsLib.dll",
+          "dest": "Libs/BeatSaberPlaylistsLib.dll",
+          "sha256": "4131934558b1a9edddb7cf109d386139d99084ba7d953b04eb00f656af7b566c"
+        }
+      ],
+      "note": "Not on GitHub releases: Zingabopp/BeatSaberPlaylistsLib stops at 1.6.6 (2022); 1.7.2 is a BeatMods upload."
+    },
+    {
+      "id": "BeatSaverSharp",
+      "version": "3.4.5",
+      "source": {
+        "kind": "github-release",
+        "repo": "Auros/BeatSaverSharper",
+        "tag": "3.4.5",
+        "asset": "BeatSaverSharp.Beat.Saber.zip",
+        "url": "https://github.com/Auros/BeatSaverSharper/releases/download/3.4.5/BeatSaverSharp.Beat.Saber.zip",
+        "zipSha256": "f5f37b27438e9b2fa1d9fbdf51a4f015f44ae04979cbdd9b90f6ae18583a6911"
+      },
+      "files": [
+        {
+          "zipPath": "Libs/BeatSaverSharp.dll",
+          "dest": "Libs/BeatSaverSharp.dll",
+          "sha256": "9e3c9c8f2763a13b81fbf5e3fc2a6b80b95c9fb5830e919daa4ba3c7779f555d"
+        }
+      ],
+      "note": "Auros/BeatSaverSharper is the continuation of lolPants/BeatSaverSharp (whose repo has no releases)."
+    }
+  ]
+}
