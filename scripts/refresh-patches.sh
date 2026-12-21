@@ -32,8 +32,8 @@ if [[ "$force" != "" && "$force" != "--force" ]]; then
     exit 1
 fi
 
-dir="mods/$mod"
-out="patches/$mod/$name"
+dir="mods/$mod/upstream"
+out="mods/$mod/patches/$name"
 if [[ ! -d "$dir" ]]; then
     echo "error: $dir not found (run: git submodule update --init)" >&2
     exit 1
@@ -47,7 +47,7 @@ if git -C "$dir" diff --quiet HEAD && [[ -z "$(git -C "$dir" ls-files --others -
     exit 1
 fi
 
-mkdir -p "patches/$mod"
+mkdir -p "mods/$mod/patches"
 # Intent-to-add so untracked files appear in `git diff HEAD`, then restore
 # the index so the submodule is left exactly as it was.
 git -C "$dir" add -N --intent-to-add . 2>/dev/null || true
@@ -57,4 +57,4 @@ git -C "$dir" reset -q
 trap - EXIT
 
 echo "wrote $out ($(wc -l < "$out") lines, $(grep -c '^diff --git' "$out" || true) files)"
-echo "next: record the base SHA in patches/$mod/README.md, then verify with scripts/apply-patches.sh"
+echo "next: record the base SHA in mods/$mod/README.md, then verify with scripts/apply-patches.sh"

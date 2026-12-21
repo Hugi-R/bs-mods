@@ -4,7 +4,7 @@ Central home for the Beat Saber mods maintained here, plus the shared
 development notes and tools.
 
 Mods are **git submodules pinned at upstream commits**, with local
-1.44.1 work kept as patch files in `patches/` and applied by script.
+1.44.1 work kept as patch files in `mods/<Mod>/patches/` and applied by script.
 See [AGENTS.md](AGENTS.md) before letting an agent change anything.
 
 ## Start here
@@ -26,15 +26,16 @@ Checklists: [build](checklists/build.md), [deploy](checklists/deploy.md),
 ## Mods
 
 All target game **1.44.1**. The submodule pin is an upstream commit; the
-buildable tree is the pin plus its `patches/<Mod>/` files.
+buildable tree is the pin plus its `mods/<Mod>/patches/` files.
 
 | Mod | Upstream | Pinned at | Patch notes |
 | --- | --- | --- | --- |
-| [MappingExtensions](mod-notes/MappingExtensions.md) | [Kylemc1413/MappingExtensions](https://github.com/Kylemc1413/MappingExtensions) | `origin/master` `1cfda03` | `patches/MappingExtensions/` (1.43 API + 1.44.1 manifest) |
-| [PlaylistManager](mod-notes/PlaylistManager.md) | [rithik-b/PlaylistManager](https://github.com/rithik-b/PlaylistManager) | `origin/master` `7df198c` | `patches/PlaylistManager/` (1.44.1 port, BSML 1.14, SiraUtil ^3.4.0) |
-| [BeatSaverVoting](mod-notes/BeatSaverVoting.md) | [Top-Cat/BeatSaverVoting](https://github.com/Top-Cat/BeatSaverVoting) | `origin/master` `5616be4` | `patches/BeatSaverVoting/` (1.44.1) |
+| [MappingExtensions](mods/MappingExtensions/README.md) | [Kylemc1413/MappingExtensions](https://github.com/Kylemc1413/MappingExtensions) | `origin/master` `1cfda03` | `mods/MappingExtensions/patches/` (1.43 API + 1.44.1 manifest) |
+| [PlaylistManager](mods/PlaylistManager/README.md) | [rithik-b/PlaylistManager](https://github.com/rithik-b/PlaylistManager) | `origin/master` `7df198c` | `mods/PlaylistManager/patches/` (1.44.1 port, BSML 1.14, SiraUtil ^3.4.0) |
+| [BeatSaverVoting](mods/BeatSaverVoting/README.md) | [Top-Cat/BeatSaverVoting](https://github.com/Top-Cat/BeatSaverVoting) | `origin/master` `5616be4` | `mods/BeatSaverVoting/patches/` (1.44.1) |
 
-Per-mod details (dependencies, gotchas, output paths) live in `mod-notes/`.
+Per-mod details (dependencies, gotchas, output paths, patch provenance)
+live in `mods/<Mod>/README.md`.
 
 ## Quick start
 
@@ -78,20 +79,21 @@ bs-mods/
 ├── README.md, AGENTS.md, mod-list.md
 ├── Dockerfile, docs/, checklists/, templates/
 ├── scripts/           # collect-refs, deploy, apply/refresh-patches, build
-├── mods/              # git submodules (pinned, see table above)
-├── patches/           # superproject-owned patches applied on top of pins
-├── mod-notes/         # per-mod notes (kept out of the submodules)
+├── mods/<Mod>/        # per-mod wrapper (superproject-owned):
+│   │                   #   README.md (notes + patch provenance),
+│   │                   #   patches/ (applied on top of the pin),
+│   │                   #   upstream/ (git submodule, pinned)
 └── Refs/              # gitignored reference tree (not committed)
 ```
 
 ## Bumping a mod
 
-1. Move the submodule pin: `cd mods/<Mod> && git fetch && git checkout <new upstream SHA>`,
-   then `git add mods/<Mod>` in the superproject.
+1. Move the submodule pin: `cd mods/<Mod>/upstream && git fetch && git checkout <new upstream SHA>`,
+   then `git add mods/<Mod>/upstream` in the superproject.
 2. `./scripts/apply-patches.sh <Mod>` — fix any patch conflicts in the
    submodule working tree.
 3. `./scripts/refresh-patches.sh <Mod> <patch-file> --force` to regenerate
-   the patch file(s) from the fixed tree, and update `patches/<Mod>/README.md`.
+   the patch file(s) from the fixed tree, and update `mods/<Mod>/README.md`.
 4. `./scripts/build.sh <Mod>`, then smoke-test before deploying.
 
 ## Scope
@@ -107,5 +109,5 @@ Not covered: Quest/native modding, asset creation, gameplay design.
 ## Contributing
 
 Keep additions generic and reusable. Mod-specific detail goes in
-`mod-notes/<Mod>.md`; upstream changes belong in the upstream repo, with
+`mods/<Mod>/README.md`; upstream changes belong in the upstream repo, with
 this repo carrying only the pin bump and any regenerated patches.

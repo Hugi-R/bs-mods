@@ -28,14 +28,14 @@ fi
 
 # mod -> solution path relative to ROOT, and expected Release output.
 declare -A SOL=(
-    [MappingExtensions]="mods/MappingExtensions/MappingExtensions.sln"
-    [PlaylistManager]="mods/PlaylistManager/PlaylistManager.sln"
-    [BeatSaverVoting]="mods/BeatSaverVoting/BeatSaverVoting.sln"
+    [MappingExtensions]="mods/MappingExtensions/upstream/MappingExtensions.sln"
+    [PlaylistManager]="mods/PlaylistManager/upstream/PlaylistManager.sln"
+    [BeatSaverVoting]="mods/BeatSaverVoting/upstream/BeatSaverVoting.sln"
 )
 declare -A OUT=(
-    [MappingExtensions]="mods/MappingExtensions/MappingExtensions/bin/Release/net472/MappingExtensions.dll"
-    [PlaylistManager]="mods/PlaylistManager/PlaylistManager/bin/Release/net48/PlaylistManager.dll"
-    [BeatSaverVoting]="mods/BeatSaverVoting/BeatSaverVoting/bin/Release/BeatSaverVoting.dll"
+    [MappingExtensions]="mods/MappingExtensions/upstream/MappingExtensions/bin/Release/net472/MappingExtensions.dll"
+    [PlaylistManager]="mods/PlaylistManager/upstream/PlaylistManager/bin/Release/net48/PlaylistManager.dll"
+    [BeatSaverVoting]="mods/BeatSaverVoting/upstream/BeatSaverVoting/bin/Release/BeatSaverVoting.dll"
 )
 
 build_one() {

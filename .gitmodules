@@ -1,9 +1,9 @@
 [submodule "mods/MappingExtensions"]
-	path = mods/MappingExtensions
+	path = mods/MappingExtensions/upstream
 	url = https://github.com/Kylemc1413/MappingExtensions.git
 [submodule "mods/PlaylistManager"]
-	path = mods/PlaylistManager
+	path = mods/PlaylistManager/upstream
 	url = https://github.com/rithik-b/PlaylistManager.git
 [submodule "mods/BeatSaverVoting"]
-	path = mods/BeatSaverVoting
+	path = mods/BeatSaverVoting/upstream
 	url = https://github.com/Top-Cat/BeatSaverVoting.git

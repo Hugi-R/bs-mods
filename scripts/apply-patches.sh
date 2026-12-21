@@ -5,7 +5,7 @@
 # Usage: scripts/apply-patches.sh [Mod ...]   (no args = every mod in mods/)
 #
 # For each mod: reset the submodule to the recorded gitlink (pinned upstream
-# commit), remove untracked files, then apply patches/<Mod>/*.patch in
+# commit), remove untracked files, then apply mods/<Mod>/patches/*.patch in
 # lexical order. Each patch is checked with `git apply --check` and applied
 # immediately, in order (a later patch may depend on an earlier one). A
 # failing patch aborts that mod; earlier patches of that mod stay applied
@@ -33,8 +33,8 @@ fi
 
 status=0
 for mod in "${MODS[@]}"; do
-    dir="mods/$mod"
-    patch_dir="patches/$mod"
+    dir="mods/$mod/upstream"
+    patch_dir="mods/$mod/patches"
     if [[ ! -d "$dir" ]]; then
         echo "error: $dir not found (run: git submodule update --init)" >&2
         status=1
