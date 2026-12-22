@@ -1,0 +1,93 @@
+{
+  "packages": [
+    {
+      "id": "PlaylistManager",
+      "name": "PlaylistManager",
+      "summary": "Load, Create, Edit, Organize Playlists and Download their Songs in Beat Saber.",
+      "description": "Load, Create, Edit, Organize Playlists and Download their Songs in Beat Saber.",
+      "author": "PixelBoom",
+      "sourceUrl": "https://github.com/rithik-b/PlaylistManager",
+      "issuesUrl": "https://github.com/rithik-b/PlaylistManager/issues",
+      "versions": [
+        {
+          "version": "1.8.0",
+          "gameVersions": [
+            "1.44.1"
+          ],
+          "platforms": [
+            "steampc"
+          ],
+          "downloadUrl": "https://github.com/Hugi-R/bs-mods/releases/download/PlaylistManager-1.8.0-bs1.44.1/PlaylistManager-1.8.0-bs1.44.1.zip",
+          "fileSizeBytes": 783488,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "e33a15363b6c079d238809a9c4b8dacb76ad6e70c5bcb4e26c28914d95a505a4"
+          },
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:58",
+            "beatmods:96",
+            "SiraUtil",
+            "beatmods:176",
+            "beatmods:101",
+            "beatmods:304",
+            "beatmods:303"
+          ],
+          "files": [
+            {
+              "path": "Plugins/PlaylistManager.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "7e6d7a3a77188ea0c361faab253f88cad79889a76c144dbc634aa8544a659cbf"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SiraUtil",
+      "name": "SiraUtil",
+      "summary": "A utility/library which provides useful tools to Beat Saber modders.",
+      "description": "# SiraUtil\n\nSiraUtil is a powerful utility mod which expands the capabilities and provides more tools to Beat Saber modders.\n\n## This is in my mods folder! Do I need it?\n\nProbably! Many mods like ScoreSaber, Saber Factory, Custom Notes, and more depend on this mod for them to work, so don't uninstall it!\n\n## Features\n\nSiraUtil is a framework-like utility mod, but also brings some real features to the table.\n\n### FPFC Toggling\nBy default, you are able to toggle in and out of FPFC with `G`. This is possible whether or not you use the game's `fpfc` argument &mdash; the argument simply tells SiraUtil whether or not to enable FPFC at startup. That keybind can be changed along with other settings in `UserData/SiraUtil.json`.\n\nYou can fully disable SiraUtil's FPFC by passing the `--no-sirautil-fpfc` launch argument. This will revert to the base game's FPFC behaviour.\n\n### Song Control\nBy default, when in a song, you can press `Esc` to exit the song, `F2` to pause/un-pause, and `F4` to restart. These keybinds can be changed in `UserData/SiraUtil.json`.\n",
+      "author": "nicoco007",
+      "sourceUrl": "https://github.com/Auros/SiraUtil",
+      "issuesUrl": "https://github.com/Auros/SiraUtil/issues",
+      "versions": [
+        {
+          "version": "3.4.0",
+          "gameVersions": [
+            "1.44.1"
+          ],
+          "platforms": [
+            "steampc"
+          ],
+          "downloadUrl": "https://github.com/Auros/SiraUtil/releases/download/v3.4.0/SiraUtil-v3.4.0%2Bbs.1.42.0.zip",
+          "fileSizeBytes": 142542,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "1556d1405d83a197c3257d9c8223702f4181de50a3a67e905c8a9222db5523ae"
+          },
+          "dependencies": [
+            "beatmods:1"
+          ],
+          "files": [
+            {
+              "path": "Plugins/SiraUtil.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "035c0914bc5a8b0978cca7eae340f2fe30196ca321d7284a9b2a5a69df4e9033"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 1,
+  "id": "hugi-r.bs-mods",
+  "name": "Hugo's BS Mods",
+  "owner": "Hugi-R",
+  "contactUrl": "https://github.com/Hugi-R/bs-mods/issues",
+  "infoUrl": "https://github.com/Hugi-R/bs-mods"
+}
