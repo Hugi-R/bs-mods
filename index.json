@@ -46,6 +46,85 @@
       ]
     },
     {
+      "id": "BeatSaverVoting",
+      "name": "BeatSaverVoting",
+      "summary": "A plugin for up/downvoting songs on BeatSaver",
+      "description": "A plugin for up/downvoting songs on BeatSaver",
+      "author": "Top_Cat",
+      "versions": [
+        {
+          "version": "2.4.8",
+          "gameVersions": [
+            "1.44.1"
+          ],
+          "platforms": [
+            "steampc"
+          ],
+          "downloadUrl": "https://github.com/Hugi-R/bs-mods/releases/download/BeatSaverVoting-2.4.8-bs1.44.1/BeatSaverVoting-2.4.8-bs1.44.1.zip",
+          "fileSizeBytes": 21150,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "931d77e3a4fc0b9cd7794a928995cf32e364226df26bd3941eb1800e2703de0b"
+          },
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:96",
+            "beatmods:22",
+            "beatmods:58"
+          ],
+          "files": [
+            {
+              "path": "Plugins/BeatSaverVoting.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "e0aa5b06b0fd9217f9d6407933ad5b6f049e48899deac59c908848885c8ecf9c"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MappingExtensions",
+      "name": "MappingExtensions",
+      "summary": "This adds a host of new things you can do with your maps as a mapper, and allows you to play said maps as a player. View More Info for details.",
+      "description": "This adds a host of new things you can do with your maps as a mapper, and allows you to play said maps as a player. View More Info for details.",
+      "author": "Kyle1413",
+      "sourceUrl": "https://github.com/Kylemc1413/MappingExtensions",
+      "issuesUrl": "https://github.com/Kylemc1413/MappingExtensions/issues",
+      "versions": [
+        {
+          "version": "1.7.7",
+          "gameVersions": [
+            "1.44.1"
+          ],
+          "platforms": [
+            "steampc"
+          ],
+          "downloadUrl": "https://github.com/Hugi-R/bs-mods/releases/download/MappingExtensions-1.7.7-bs1.44.1/MappingExtensions-1.7.7-bs1.44.1.zip",
+          "fileSizeBytes": 10404,
+          "hash": {
+            "algorithm": "sha256",
+            "value": "c5b064c0c9fba7d0658dfba4caa57234f148a5e69b7bfdba35692b8de7eeb1f1"
+          },
+          "dependencies": [
+            "beatmods:1",
+            "beatmods:58",
+            "beatmods:22"
+          ],
+          "files": [
+            {
+              "path": "Plugins/MappingExtensions.dll",
+              "hash": {
+                "algorithm": "sha256",
+                "value": "223e65f63fe509cc3eb7b97e6ef631808b10a9d3b1fbd76f3b75d43058da65ce"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "SiraUtil",
       "name": "SiraUtil",
       "summary": "A utility/library which provides useful tools to Beat Saber modders.",
