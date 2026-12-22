@@ -1,31 +1,17 @@
 # bs-mods
+*I got tired of waiting for mods to be updated*
 
-Central home for the Beat Saber mods maintained here, plus the shared
-development notes and tools.
+Central home for the Beat Saber PC mods maintained here, plus the shared
+development notes and tools. Do not expect new features.
 
 Mods are **git submodules pinned at upstream commits**, with local
-1.44.1 work kept as patch files in `mods/<Mod>/patches/` and applied by script.
-See [AGENTS.md](AGENTS.md) before letting an agent change anything.
-
-## Start here
-
-| Document | What it covers |
-| --- | --- |
-| [docs/01-dev-environment.md](docs/01-dev-environment.md) | Containers, .NET SDK, tools, install layout |
-| [docs/02-building.md](docs/02-building.md) | `BeatSaberDir`, `net48`, BSMT, Linux build issues |
-| [docs/03-references-and-versions.md](docs/03-references-and-versions.md) | Pinning game/mod DLLs, `Refs` trees, version safety |
-| [docs/04-deployment.md](docs/04-deployment.md) | `Plugins`/`Libs` layout, backups, local and remote deploys |
-| [docs/05-testing-and-logs.md](docs/05-testing-and-logs.md) | Log locations, smoke tests, known fatal signatures |
-| [docs/06-manifest-and-versioning.md](docs/06-manifest-and-versioning.md) | `manifest.json`, `gameVersion`, `dependsOn`, version bumps |
-| [docs/07-api-compatibility.md](docs/07-api-compatibility.md) | Game-update breakages, decompiling, conditional compilation |
-| [docs/08-troubleshooting.md](docs/08-troubleshooting.md) | Symptom → cause → fix table |
-
-Checklists: [build](checklists/build.md), [deploy](checklists/deploy.md),
-[post-launch](checklists/post-launch.md).
+work kept as patch files in `mods/<Mod>/patches/` and applied by script.
 
 ## Mods
 
-All target game **1.44.1**. The submodule pin is an upstream commit; the
+Current game version target is **1.44.1**.
+
+The submodule pin is an upstream commit; the
 buildable tree is the pin plus its `mods/<Mod>/patches/` files.
 
 | Mod | Upstream | Pinned at | Patch notes |
@@ -38,6 +24,8 @@ Per-mod details (dependencies, gotchas, output paths, patch provenance)
 live in `mods/<Mod>/README.md`.
 
 ## Quick start
+
+*Build scripts are only provided for Linux*
 
 ```bash
 # 1. Clone with submodules, then apply the local patches on top of the pins.
@@ -89,28 +77,37 @@ bs-mods/
 └── Refs/              # gitignored reference tree (not committed)
 ```
 
-## Bumping a mod
+## Docs
 
-1. Move the submodule pin: `cd mods/<Mod>/upstream && git fetch && git checkout <new upstream SHA>`,
-   then `git add mods/<Mod>/upstream` in the superproject.
-2. `./scripts/apply-patches.sh <Mod>` — fix any patch conflicts in the
-   submodule working tree.
-3. `./scripts/refresh-patches.sh <Mod> <patch-file> --force` to regenerate
-   the patch file(s) from the fixed tree, and update `mods/<Mod>/README.md`.
-4. `./scripts/build.sh <Mod>`, then smoke-test before deploying.
+| Document | What it covers |
+| --- | --- |
+| [docs/01-dev-environment.md](docs/01-dev-environment.md) | Containers, .NET SDK, tools, install layout |
+| [docs/02-building.md](docs/02-building.md) | `BeatSaberDir`, `net48`, BSMT, Linux build issues |
+| [docs/03-references-and-versions.md](docs/03-references-and-versions.md) | Pinning game/mod DLLs, `Refs` trees, version safety |
+| [docs/04-deployment.md](docs/04-deployment.md) | `Plugins`/`Libs` layout, backups, local and remote deploys |
+| [docs/05-testing-and-logs.md](docs/05-testing-and-logs.md) | Log locations, smoke tests, known fatal signatures |
+| [docs/06-manifest-and-versioning.md](docs/06-manifest-and-versioning.md) | `manifest.json`, `gameVersion`, `dependsOn`, version bumps |
+| [docs/07-api-compatibility.md](docs/07-api-compatibility.md) | Game-update breakages, decompiling, conditional compilation |
+| [docs/08-troubleshooting.md](docs/08-troubleshooting.md) | Symptom → cause → fix table |
+
+Checklists: [build](checklists/build.md), [deploy](checklists/deploy.md),
+[post-launch](checklists/post-launch.md).
+
+[mod-list.md](mod-list.md): A list of mod repos, discovered while working on this project.
 
 ## Scope
 
-- BSIPA-based Beat Saber PC mods; `net48` / C# projects built with the
-  .NET SDK and BeatSaberModdingTools.
-- BSML, SiraUtil, SongCore, BeatSaberPlaylistsLib, BeatSaverSharp.
-- PC installs, BSManager instances, and ARM/Steam Frame style installs.
-- Linux hosts, including immutable distributions.
+BSIPA-based Beat Saber PC mods. Targeting Linux and Steam Frame.
 
-Not covered: Quest/native modding, asset creation, gameplay design.
+Out of scope: Quest, Windows, adding new features to the mods.
 
 ## Contributing
 
-Keep additions generic and reusable. Mod-specific detail goes in
-`mods/<Mod>/README.md`; upstream changes belong in the upstream repo, with
-this repo carrying only the pin bump and any regenerated patches.
+- Issues: welcome.
+- PR: open an issue first.
+
+## AI disclosure
+
+The entirety of this repo was made by and for AI agents, with minimal human edit. This is by design, I just want my mods to work on my device.
+
+Currently using: Opencode, with Muse Glimmer 1.5 running localy on llama.cpp.

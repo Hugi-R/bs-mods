@@ -2,7 +2,7 @@
 
 Instructions for AI and coding agents working on Beat Saber mods that use these notes.
 
-Keep this file generic. Put mod-specific instructions in that mod's own `AGENTS.md` and link back here.
+Keep this file generic. Put mod-specific instructions in that mod's own `README.md`.
 
 ## Scope
 
@@ -79,3 +79,9 @@ When you finish a task, state:
 - what was deployed and its SHA-256,
 - what was smoke-tested,
 - anything left uncommitted or unverified.
+
+## Keep the docs updated
+
+- Maintains the `docs` and `checklists` when workflows are updated.
+- If something broke during a workflow, ask the user if the documentations should be updated to cover the failure case.
+- Update `mod-list.md` when new mods are discovered.
