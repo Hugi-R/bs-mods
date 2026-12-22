@@ -4,6 +4,10 @@ Instructions for AI and coding agents working on Beat Saber mods that use these 
 
 Keep this file generic. Put mod-specific instructions in that mod's own `README.md`.
 
+## Agent-human interaction
+
+- When the human ask to write a plan, write it to `plans/`, it's an uncommited work folder for drafts and notes.
+
 ## Scope
 
 - PC Beat Saber mods built with BSIPA and BeatSaberModdingTools (BSMT).

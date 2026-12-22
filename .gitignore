@@ -7,6 +7,10 @@ steamframe.env
 # Build artefacts in the superproject itself (submodules have their own).
 bin/
 obj/
+dist/
 *.user
 *.suo
 .vs/
+
+# Agent local artifacts
+plans/

@@ -49,6 +49,7 @@
       "version": "1.14.1",
       "source": {
         "kind": "github-release",
+        "projectId": 96,
         "repo": "monkeymanboy/BeatSaberMarkupLanguage",
         "tag": "v1.14.1",
         "asset": "BeatSaberMarkupLanguage-v1.14.1+bs.1.41.1-RELEASE.zip",
@@ -66,8 +67,10 @@
     {
       "id": "SiraUtil",
       "version": "3.4.0",
+      "note": "BeatMods project 130 only offers 3.3.1 for 1.44.1, so the release script publishes this GitHub release as a local index.json package instead of using beatmods:130.",
       "source": {
         "kind": "github-release",
+        "projectId": 130,
         "repo": "Auros/SiraUtil",
         "tag": "v3.4.0",
         "asset": "SiraUtil-v3.4.0+bs.1.42.0.zip",
@@ -144,6 +147,7 @@
       "version": "3.4.5",
       "source": {
         "kind": "github-release",
+        "projectId": 101,
         "repo": "Auros/BeatSaverSharper",
         "tag": "3.4.5",
         "asset": "BeatSaverSharp.Beat.Saber.zip",

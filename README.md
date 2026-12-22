@@ -89,9 +89,10 @@ bs-mods/
 | [docs/06-manifest-and-versioning.md](docs/06-manifest-and-versioning.md) | `manifest.json`, `gameVersion`, `dependsOn`, version bumps |
 | [docs/07-api-compatibility.md](docs/07-api-compatibility.md) | Game-update breakages, decompiling, conditional compilation |
 | [docs/08-troubleshooting.md](docs/08-troubleshooting.md) | Symptom → cause → fix table |
+| [docs/09-releases.md](docs/09-releases.md) | Releases: Encore custom repo, GitHub Releases + `index.json` |
 
 Checklists: [build](checklists/build.md), [deploy](checklists/deploy.md),
-[post-launch](checklists/post-launch.md).
+[post-launch](checklists/post-launch.md), [release](checklists/release.md).
 
 [mod-list.md](mod-list.md): A list of mod repos, discovered while working on this project.
 
