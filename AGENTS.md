@@ -87,5 +87,6 @@ When you finish a task, state:
 ## Keep the docs updated
 
 - Maintains the `docs` and `checklists` when workflows are updated.
+- Consider the validity of the docs on a new clone. Avoid referencing file that may not exist. Avoid writing absolute path in the docs (except for the Steam Frame).
 - If something broke during a workflow, ask the user if the documentations should be updated to cover the failure case.
 - Update `mod-list.md` when new mods are discovered.

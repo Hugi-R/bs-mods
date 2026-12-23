@@ -69,7 +69,7 @@ Podman/SELinux notes. Deploy with `./scripts/deploy.sh <dll> <user@host>
 bs-mods/
 ├── README.md, AGENTS.md, mod-list.md
 ├── Dockerfile, docs/, checklists/, templates/
-├── scripts/           # collect-refs, deploy, apply/refresh-patches, build
+├── scripts/           # collect-refs, deploy, apply/refresh-patches, build, smoke-test
 ├── mods/<Mod>/        # per-mod wrapper (superproject-owned):
 │   │                   #   README.md (notes + patch provenance),
 │   │                   #   patches/ (applied on top of the pin),

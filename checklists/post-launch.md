@@ -11,9 +11,12 @@ Run this after every deploy, and again after a full game restart.
 
 ## Log
 
-- [ ] `Logs/bs.log` has no new `Exception`, `MissingMethodException`, `TypeLoadException`, or
-      `TypeAnalyzerException` entries
-- [ ] No `Could not load file or assembly` for expected dependencies
+- [ ] Newest `Logs/*.log` (or `_latest.log`) has no new `Exception`, `MissingMethodException`,
+      `TypeLoadException`, or `TypeAnalyzerException` entries
+- [ ] No `Could not load file or assembly` for expected dependencies, and no
+      `is missing dependency` / `previously ignored` (a dropped plugin still reaches the menu)
+- [ ] Or, for the automated menu-load gate: `scripts/smoke-test.sh <Mod>` passes
+      (see `docs/05-testing-and-logs.md`); that covers startup only, not UI/feature checks below
 
 ## UI and feature
 
