@@ -1,6 +1,11 @@
 # bs-mods
 *I got tired of waiting for mods to be updated*
 
+Add this custom source to Encore
+```
+https://raw.githubusercontent.com/Hugi-R/bs-mods/main/index.json
+```
+
 Central home for the Beat Saber PC mods maintained here, plus the shared
 development notes and tools. Do not expect new features.
 
